@@ -88,6 +88,14 @@ public class PotStillBlockEntity extends AbstractBEWithData {
         return fluidHandler;
     }
 
+    public FluidStack getInput() {
+        return inputFluidHandler.getFluid();
+    }
+
+    public FluidStack getOutput() {
+        return outputFluidHandler.getFluid();
+    }
+
     public void tickServer() {
         if (tickCount++ > CYCLE_LENGTH) {
             tickCount = 0;

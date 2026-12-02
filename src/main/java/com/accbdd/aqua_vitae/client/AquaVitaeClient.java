@@ -3,6 +3,7 @@ package com.accbdd.aqua_vitae.client;
 import com.accbdd.aqua_vitae.AquaVitae;
 import com.accbdd.aqua_vitae.client.event.SwayCamera;
 import com.accbdd.aqua_vitae.client.renderer.CrushingTubRenderer;
+import com.accbdd.aqua_vitae.client.renderer.PotStillRenderer;
 import com.accbdd.aqua_vitae.component.FluidStackComponent;
 import com.accbdd.aqua_vitae.item.CupItem;
 import com.accbdd.aqua_vitae.item.MaltItem;
@@ -159,6 +160,7 @@ public class AquaVitaeClient {
     @SubscribeEvent
     public void registerEntityRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerBlockEntityRenderer(ModBlockEntities.CRUSHING_TUB.get(), CrushingTubRenderer::new);
+        event.registerBlockEntityRenderer(ModBlockEntities.POT_STILL.get(), PotStillRenderer::new);
     }
 
     @SubscribeEvent
