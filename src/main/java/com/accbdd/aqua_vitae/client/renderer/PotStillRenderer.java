@@ -44,42 +44,43 @@ public class PotStillRenderer implements BlockEntityRenderer<PotStillBlockEntity
     private void renderFluidTop(PoseStack poseStack, MultiBufferSource buffer, int packedLight, int packedOverlay, FluidStack fluid, float x, float z, float x2, float z2, float maxHeight) {
         if (fluid.isEmpty())
             return;
+
         IClientFluidTypeExtensions props = IClientFluidTypeExtensions.of(fluid.getFluid());
         TextureAtlasSprite sprite = Minecraft.getInstance().getTextureAtlas(InventoryMenu.BLOCK_ATLAS).apply(props.getStillTexture());
         int color = props.getTintColor(fluid);
 
-
-        float height = maxHeight * (fluid.getAmount() / (float) PotStillBlockEntity.CAPACITY) / 16f;
-        poseStack.pushPose();
-        poseStack.translate(0, height, 0);
+        float y = Math.max(maxHeight * (fluid.getAmount() / (float) PotStillBlockEntity.CAPACITY), 0.32f) / 16f;
+        float u0 = sprite.getU(x / 16f), u1 = sprite.getU(x2 / 16f);
+        float v0 = sprite.getV(z / 16f), v1 = sprite.getV(z2 / 16f);
 
         VertexConsumer vc = buffer.getBuffer(Sheets.translucentCullBlockSheet());
+        PoseStack.Pose pose = poseStack.last();
 
-        vc.addVertex(poseStack.last().pose(), x / 16f, 0, z / 16f).setColor(color).setUv(sprite.getU0(), sprite.getV0()).setLight(packedLight).setOverlay(packedOverlay).setNormal(0, 1, 0);
-        vc.addVertex(poseStack.last().pose(), x / 16f, 0, z2 / 16f).setColor(color).setUv(sprite.getU0(), sprite.getV1()).setLight(packedLight).setOverlay(packedOverlay).setNormal(0, 1, 0);
-        vc.addVertex(poseStack.last().pose(), x2 / 16f, 0, z2 / 16f).setColor(color).setUv(sprite.getU1(), sprite.getV1()).setLight(packedLight).setOverlay(packedOverlay).setNormal(0, 1, 0);
-        vc.addVertex(poseStack.last().pose(), x2 / 16f, 0, z / 16f).setColor(color).setUv(sprite.getU1(), sprite.getV0()).setLight(packedLight).setOverlay(packedOverlay).setNormal(0, 1, 0);
-
-        poseStack.popPose();
+        vc.addVertex(pose, x / 16f, y, z / 16f).setColor(color).setUv(u0, v0).setLight(packedLight).setOverlay(packedOverlay).setNormal(0, 1, 0);
+        vc.addVertex(pose, x / 16f, y, z2 / 16f).setColor(color).setUv(u0, v1).setLight(packedLight).setOverlay(packedOverlay).setNormal(0, 1, 0);
+        vc.addVertex(pose, x2 / 16f, y, z2 / 16f).setColor(color).setUv(u1, v1).setLight(packedLight).setOverlay(packedOverlay).setNormal(0, 1, 0);
+        vc.addVertex(pose, x2 / 16f, y, z / 16f).setColor(color).setUv(u1, v0).setLight(packedLight).setOverlay(packedOverlay).setNormal(0, 1, 0);
     }
 
     private void renderFluidSide(PoseStack poseStack, MultiBufferSource buffer, int packedLight, int packedOverlay, FluidStack fluid, float x, float x2, float z, float maxHeight) {
         if (fluid.isEmpty())
             return;
+
         IClientFluidTypeExtensions props = IClientFluidTypeExtensions.of(fluid.getFluid());
         TextureAtlasSprite sprite = Minecraft.getInstance().getTextureAtlas(InventoryMenu.BLOCK_ATLAS).apply(props.getStillTexture());
         int color = props.getTintColor(fluid);
 
-        float height = maxHeight * (fluid.getAmount() / (float) PotStillBlockEntity.CAPACITY) / 16f;
-        poseStack.pushPose();
+        float y0 = 0.01f;
+        float y1 = Math.max(maxHeight * (fluid.getAmount() / (float) PotStillBlockEntity.CAPACITY) / 16f, 0.02f);
+        float u0 = sprite.getU(x / 16f), u1 = sprite.getU(x2 / 16f);
+        float v0 = sprite.getV(1f - y1), v1 = sprite.getV(1f - y0);
 
         VertexConsumer vc = buffer.getBuffer(Sheets.translucentCullBlockSheet());
+        PoseStack.Pose pose = poseStack.last();
 
-        vc.addVertex(poseStack.last().pose(), x / 16f, height, z / 16f).setColor(color).setUv(sprite.getU0(), sprite.getV0()).setLight(packedLight).setOverlay(packedOverlay).setNormal(0, 0, 1);
-        vc.addVertex(poseStack.last().pose(), x / 16f, -0.1f, z / 16f).setColor(color).setUv(sprite.getU0(), sprite.getV1()).setLight(packedLight).setOverlay(packedOverlay).setNormal(0, 0, 1);
-        vc.addVertex(poseStack.last().pose(), x2 / 16f, -0.1f, z / 16f).setColor(color).setUv(sprite.getU1(), sprite.getV1()).setLight(packedLight).setOverlay(packedOverlay).setNormal(0, 0, 1);
-        vc.addVertex(poseStack.last().pose(), x2 / 16f, height, z / 16f).setColor(color).setUv(sprite.getU1(), sprite.getV0()).setLight(packedLight).setOverlay(packedOverlay).setNormal(0, 0, 1);
-
-        poseStack.popPose();
+        vc.addVertex(pose, x / 16f, y1, z / 16f).setColor(color).setUv(u0, v0).setLight(packedLight).setOverlay(packedOverlay).setNormal(0, 0, 1);
+        vc.addVertex(pose, x / 16f, y0, z / 16f).setColor(color).setUv(u0, v1).setLight(packedLight).setOverlay(packedOverlay).setNormal(0, 0, 1);
+        vc.addVertex(pose, x2 / 16f, y0, z / 16f).setColor(color).setUv(u1, v1).setLight(packedLight).setOverlay(packedOverlay).setNormal(0, 0, 1);
+        vc.addVertex(pose, x2 / 16f, y1, z / 16f).setColor(color).setUv(u1, v0).setLight(packedLight).setOverlay(packedOverlay).setNormal(0, 0, 1);
     }
 }

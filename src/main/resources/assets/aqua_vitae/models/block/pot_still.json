@@ -25,14 +25,14 @@
 		{
 			"name": "evap_reverse",
 			"from": [12, 7, 9],
-			"to": [4, 0.1, 1],
+			"to": [4, 0.01, 1],
 			"rotation": {"angle": 0, "axis": "y", "origin": [15, 7, 12]},
 			"faces": {
-				"north": {"uv": [4, 4, 8, 7.5], "texture": "#0"},
-				"south": {"uv": [4, 4, 8, 7.5], "texture": "#0"},
-				"west": {"uv": [4, 4, 8, 7.5], "texture": "#0"},
-				"up": {"uv": [4, 4, 0, 0], "texture": "#0"},
-				"down": {"uv": [4, 0, 0, 4], "texture": "#0"}
+				"north": {"uv": [8, 4, 12, 7.5], "texture": "#0"},
+				"south": {"uv": [8, 4, 12, 7.5], "texture": "#0"},
+				"west": {"uv": [8, 4, 12, 7.5], "texture": "#0"},
+				"up": {"uv": [8, 4, 4, 0], "texture": "#0"},
+				"down": {"uv": [8, 0, 4, 4], "texture": "#0"}
 			}
 		},
 		{
@@ -64,14 +64,14 @@
 		{
 			"name": "collect_reverse",
 			"from": [10.5, 5, 15],
-			"to": [5.5, 0.1, 10],
+			"to": [5.5, 0.01, 10],
 			"rotation": {"angle": 0, "axis": "y", "origin": [11.5, 5, 17]},
 			"faces": {
-				"north": {"uv": [2.5, 7.5, 5, 10], "texture": "#0"},
-				"south": {"uv": [2.5, 7.5, 5, 10], "texture": "#0"},
-				"west": {"uv": [2.5, 7.5, 5, 10], "texture": "#0"},
-				"up": {"uv": [5, 10, 2.5, 7.5], "texture": "#0"},
-				"down": {"uv": [5, 7.5, 2.5, 10], "texture": "#0"}
+				"north": {"uv": [5, 7.5, 7.5, 10], "texture": "#0"},
+				"south": {"uv": [5, 7.5, 7.5, 10], "texture": "#0"},
+				"west": {"uv": [5, 7.5, 7.5, 10], "texture": "#0"},
+				"up": {"uv": [7.5, 10, 5, 7.5], "texture": "#0"},
+				"down": {"uv": [7.5, 7.5, 5, 10], "texture": "#0"}
 			}
 		},
 		{
