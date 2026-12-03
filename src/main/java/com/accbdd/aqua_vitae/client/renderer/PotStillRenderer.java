@@ -49,7 +49,7 @@ public class PotStillRenderer implements BlockEntityRenderer<PotStillBlockEntity
         TextureAtlasSprite sprite = Minecraft.getInstance().getTextureAtlas(InventoryMenu.BLOCK_ATLAS).apply(props.getStillTexture());
         int color = props.getTintColor(fluid);
 
-        float y = Math.max(maxHeight * (fluid.getAmount() / (float) PotStillBlockEntity.CAPACITY), 0.32f) / 16f;
+        float y = Math.max(maxHeight * (fluid.getAmount() / (float) PotStillBlockEntity.CAPACITY), 0.02f) / 16f;
         float u0 = sprite.getU(x / 16f), u1 = sprite.getU(x2 / 16f);
         float v0 = sprite.getV(z / 16f), v1 = sprite.getV(z2 / 16f);
 
