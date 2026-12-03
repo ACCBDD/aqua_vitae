@@ -1,19 +1,34 @@
 {
   "variants": {
-    "facing=east": {
+    "facing=east,lit=false": {
+      "model": "aqua_vitae:block/pot_still",
+      "y": 270
+    },
+    "facing=east,lit=true": {
+      "model": "aqua_vitae:block/pot_still",
+      "y": 270
+    },
+    "facing=north,lit=false": {
       "model": "aqua_vitae:block/pot_still",
       "y": 180
     },
-    "facing=north": {
+    "facing=north,lit=true": {
+      "model": "aqua_vitae:block/pot_still",
+      "y": 180
+    },
+    "facing=south,lit=false": {
+      "model": "aqua_vitae:block/pot_still"
+    },
+    "facing=south,lit=true": {
+      "model": "aqua_vitae:block/pot_still"
+    },
+    "facing=west,lit=false": {
       "model": "aqua_vitae:block/pot_still",
       "y": 90
     },
-    "facing=south": {
+    "facing=west,lit=true": {
       "model": "aqua_vitae:block/pot_still",
-      "y": -90
-    },
-    "facing=west": {
-      "model": "aqua_vitae:block/pot_still"
+      "y": 90
     }
   }
 }

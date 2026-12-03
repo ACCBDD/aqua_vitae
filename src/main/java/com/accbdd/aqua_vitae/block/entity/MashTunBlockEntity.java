@@ -6,7 +6,6 @@ import com.accbdd.aqua_vitae.capability.AdaptedItemHandler;
 import com.accbdd.aqua_vitae.datagen.FluidTagGenerator;
 import com.accbdd.aqua_vitae.fluid.CombinedFluidHandler;
 import com.accbdd.aqua_vitae.registry.ModBlockEntities;
-import com.accbdd.aqua_vitae.registry.ModComponents;
 import com.accbdd.aqua_vitae.util.BrewingUtils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
@@ -25,7 +24,6 @@ import net.neoforged.neoforge.items.wrapper.CombinedInvWrapper;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.function.Predicate;
 
 public class MashTunBlockEntity extends AbstractBEWithData implements IFluidSyncable {
     public static final int MAX_PROGRESS = 30;
@@ -166,7 +164,7 @@ public class MashTunBlockEntity extends AbstractBEWithData implements IFluidSync
     }
 
     public void tickServer() {
-        if (isLit() && canOutput()) {
+        if (isHeated() && canOutput()) {
             if (inputFluid.getFluidAmount() > 0 && !inputEmpty()) {
                 progress++;
                 calculateMaxProgress();
@@ -190,7 +188,7 @@ public class MashTunBlockEntity extends AbstractBEWithData implements IFluidSync
         }
     }
 
-    public boolean isLit() {
+    public boolean isHeated() {
         return getBlockState().getValue(BlockStateProperties.LIT);
     }
 

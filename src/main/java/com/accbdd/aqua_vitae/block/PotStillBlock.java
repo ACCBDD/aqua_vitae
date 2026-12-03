@@ -1,6 +1,7 @@
 package com.accbdd.aqua_vitae.block;
 
 import com.accbdd.aqua_vitae.block.entity.PotStillBlockEntity;
+import com.accbdd.aqua_vitae.datagen.BlockTagGenerator;
 import com.accbdd.aqua_vitae.registry.ModBlockEntities;
 import com.accbdd.aqua_vitae.util.FluidUtils;
 import com.mojang.serialization.MapCodec;
@@ -16,6 +17,7 @@ import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
@@ -43,13 +45,37 @@ public class PotStillBlock extends BaseEntityBlock {
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
         return this.defaultBlockState()
-                .setValue(BlockStateProperties.HORIZONTAL_FACING, context.getHorizontalDirection().getOpposite());
+                .setValue(BlockStateProperties.HORIZONTAL_FACING, context.getHorizontalDirection().getOpposite())
+                .setValue(BlockStateProperties.LIT, false);
     }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         super.createBlockStateDefinition(builder);
-        builder.add(BlockStateProperties.HORIZONTAL_FACING);
+        builder.add(BlockStateProperties.HORIZONTAL_FACING).add(BlockStateProperties.LIT);
+    }
+
+    @Override
+    protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean movedByPiston) {
+        BlockState below = level.getBlockState(pos.below());
+        if (below.is(BlockTagGenerator.HEAT_SOURCES)) {
+            level.setBlockAndUpdate(pos, state.setValue(BlockStateProperties.LIT, true));
+        }
+    }
+
+    @Override
+    protected void neighborChanged(BlockState state, Level level, BlockPos pos, Block neighborBlock, BlockPos neighborPos, boolean movedByPiston) {
+        if (level.isClientSide)
+            return;
+
+        if (neighborPos.equals(pos.below())) {
+            BlockState below = level.getBlockState(neighborPos);
+            if (below.is(BlockTagGenerator.HEAT_SOURCES)) {
+                level.setBlockAndUpdate(pos, state.setValue(BlockStateProperties.LIT, true));
+            } else {
+                level.setBlockAndUpdate(pos, state.setValue(BlockStateProperties.LIT, false));
+            }
+        }
     }
 
     @Override

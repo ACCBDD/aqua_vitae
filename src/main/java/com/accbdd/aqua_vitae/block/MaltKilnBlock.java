@@ -63,13 +63,13 @@ public class MaltKilnBlock extends BaseEntityBlock {
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         super.createBlockStateDefinition(builder);
-        builder.add(BlockStateProperties.FACING).add(BlockStateProperties.LIT);
+        builder.add(BlockStateProperties.HORIZONTAL_FACING).add(BlockStateProperties.LIT);
     }
 
     @Nullable
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
-        return this.defaultBlockState().setValue(BlockStateProperties.FACING, context.getHorizontalDirection()).setValue(BlockStateProperties.LIT, false);
+        return this.defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING, context.getHorizontalDirection()).setValue(BlockStateProperties.LIT, false);
     }
 
     @Override
@@ -135,7 +135,7 @@ public class MaltKilnBlock extends BaseEntityBlock {
                 level.playLocalSound(d0, d1, d2, SoundEvents.FURNACE_FIRE_CRACKLE, SoundSource.BLOCKS, 1.0F, 1.0F, false);
             }
 
-            Direction direction = state.getValue(BlockStateProperties.FACING).getOpposite();
+            Direction direction = state.getValue(BlockStateProperties.HORIZONTAL_FACING).getOpposite();
             Direction.Axis direction$axis = direction.getAxis();
             double d3 = 0.52;
             double d4 = random.nextDouble() * 0.6 - 0.3;

@@ -18,7 +18,6 @@ public class BlockStateGenerator extends BlockStateProvider {
     protected void registerStatesAndModels() {
         simpleBlock(ModBlocks.AQUA_VITAE.get(), models().getExistingFile(mcLoc("water")));
         simpleBlock(ModBlocks.CRUSHING_TUB.get(), models().getExistingFile(modLoc("crushing_tub")));
-        horizontalBlock(ModBlocks.POT_STILL.get(), models().getExistingFile(modLoc("pot_still")), -90);
         kegState(ModBlocks.OAK_KEG.get(), "oak_keg");
         kegState(ModBlocks.SPRUCE_KEG.get(), "spruce_keg");
         kegState(ModBlocks.BIRCH_KEG.get(), "birch_keg");
@@ -27,19 +26,21 @@ public class BlockStateGenerator extends BlockStateProvider {
         kegState(ModBlocks.DARK_OAK_KEG.get(), "dark_oak_keg");
         kegState(ModBlocks.CRIMSON_KEG.get(), "crimson_keg");
         kegState(ModBlocks.WARPED_KEG.get(), "warped_keg");
+        getVariantBuilder(ModBlocks.POT_STILL.get()).forAllStates(state -> ConfiguredModel.builder()
+                .modelFile(models().getExistingFile(modLoc("pot_still")))
+                .rotationY((int) state.getValue(BlockStateProperties.HORIZONTAL_FACING).toYRot())
+                .build());
         getVariantBuilder(ModBlocks.FERMENTER.get()).forAllStates(state -> ConfiguredModel.builder()
                 .modelFile(state.getValue(BlockStateProperties.CRAFTING) ? models().getExistingFile(modLoc("fermenter_closed")) : models().getExistingFile(modLoc("fermenter")))
                 .build());
-        getVariantBuilder(ModBlocks.MALT_KILN.get()).forAllStates(state ->
-                ConfiguredModel.builder()
-                        .modelFile(state.getValue(BlockStateProperties.LIT) ? models().getExistingFile(modLoc("malt_kiln_on")) : models().getExistingFile(modLoc("malt_kiln")))
-                        .rotationY((int) state.getValue(BlockStateProperties.FACING).toYRot())
-                        .build());
-        getVariantBuilder(ModBlocks.MASH_TUN.get()).forAllStates(state ->
-                ConfiguredModel.builder()
-                        .modelFile(models().getExistingFile(modLoc("mash_tun")))
-                        .rotationY((int) state.getValue(BlockStateProperties.FACING).toYRot() + 90)
-                        .build());
+        getVariantBuilder(ModBlocks.MALT_KILN.get()).forAllStates(state -> ConfiguredModel.builder()
+                .modelFile(state.getValue(BlockStateProperties.LIT) ? models().getExistingFile(modLoc("malt_kiln_on")) : models().getExistingFile(modLoc("malt_kiln")))
+                .rotationY((int) state.getValue(BlockStateProperties.HORIZONTAL_FACING).toYRot())
+                .build());
+        getVariantBuilder(ModBlocks.MASH_TUN.get()).forAllStates(state -> ConfiguredModel.builder()
+                .modelFile(models().getExistingFile(modLoc("mash_tun")))
+                .rotationY((int) state.getValue(BlockStateProperties.HORIZONTAL_FACING).toYRot() + 90)
+                .build());
     }
 
     private void kegState(Block block, String path) {

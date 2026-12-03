@@ -9,6 +9,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
@@ -97,15 +98,26 @@ public class PotStillBlockEntity extends AbstractBEWithData {
     }
 
     public void tickServer() {
-        if (tickCount++ > CYCLE_LENGTH) {
-            tickCount = 0;
-            if (!inputFluidHandler.isEmpty()) {
-                FluidStack drained = inputFluidHandler.drain(500, IFluidHandler.FluidAction.SIMULATE);
-                FluidStack distilled = FluidUtils.distill(drained, 0.9f, 4f, 900);
-                BrewingUtils.determineAlcoholName(distilled, getLevel());
-                int filled = outputFluidHandler.fill(distilled, IFluidHandler.FluidAction.EXECUTE);
-                inputFluidHandler.drain(filled / distilled.getAmount() * 500, IFluidHandler.FluidAction.EXECUTE);
+        if (isHeated()) {
+            if (tickCount++ > CYCLE_LENGTH) {
+                tickCount = 0;
+                if (!inputFluidHandler.isEmpty()) {
+                    FluidStack drained = inputFluidHandler.drain(500, IFluidHandler.FluidAction.SIMULATE);
+                    FluidStack distilled = FluidUtils.distill(drained, 0.9f, 4f, 900);
+                    BrewingUtils.determineAlcoholName(distilled, getLevel());
+                    int filled = outputFluidHandler.fill(distilled, IFluidHandler.FluidAction.EXECUTE);
+                    inputFluidHandler.drain(filled / distilled.getAmount() * 500, IFluidHandler.FluidAction.EXECUTE);
+                }
+            }
+        } else {
+            if (tickCount > 0) {
+                tickCount = Math.max(0, tickCount - 2);
+                setChanged();
             }
         }
+    }
+
+    public boolean isHeated() {
+        return getBlockState().getValue(BlockStateProperties.LIT);
     }
 }

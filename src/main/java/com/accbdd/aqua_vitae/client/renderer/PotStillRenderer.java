@@ -29,7 +29,12 @@ public class PotStillRenderer implements BlockEntityRenderer<PotStillBlockEntity
         Direction facing = still.getBlockState().getValue(BlockStateProperties.HORIZONTAL_FACING);
         poseStack.pushPose();
         poseStack.translate(0.5, 0.0, 0.5);
-        poseStack.mulPose(Axis.YP.rotationDegrees(facing.toYRot()));
+        switch (facing) {
+            case WEST -> poseStack.mulPose(Axis.YP.rotationDegrees(270f));
+            case NORTH -> poseStack.mulPose(Axis.YP.rotationDegrees(180f));
+            case EAST -> poseStack.mulPose(Axis.YP.rotationDegrees(90f));
+            default -> poseStack.mulPose(Axis.YP.rotationDegrees(0f));
+        }
         poseStack.translate(-0.5, 0.0, -0.5);
 
         renderFluidTop(poseStack, multiBufferSource, packedLight, packedOverlay, input, 1, 4, 9, 12, 6.99f);
