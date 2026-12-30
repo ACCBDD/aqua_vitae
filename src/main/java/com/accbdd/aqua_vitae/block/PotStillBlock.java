@@ -17,7 +17,6 @@ import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
-import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
@@ -25,13 +24,17 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 public class PotStillBlock extends BaseEntityBlock {
     public static final MapCodec<PotStillBlock> CODEC = simpleCodec((prop) -> new PotStillBlock());
+    public static BooleanProperty TRAY = BooleanProperty.create("tray");
 
     public PotStillBlock() {
         super(Properties.of()
@@ -44,23 +47,40 @@ public class PotStillBlock extends BaseEntityBlock {
     @Nullable
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
+        Level level = context.getLevel();
+        BlockPos pos = getClickedPos(context);
         return this.defaultBlockState()
                 .setValue(BlockStateProperties.HORIZONTAL_FACING, context.getHorizontalDirection().getOpposite())
-                .setValue(BlockStateProperties.LIT, false);
+                .setValue(BlockStateProperties.LIT, isHeated(level.getBlockState(pos.below())))
+                .setValue(TRAY, getTrayState(level, pos));
+    }
+
+    private static @NotNull BlockPos getClickedPos(BlockPlaceContext context) {
+        return context.getClickedPos();
+    }
+
+    @Override
+    protected BlockState updateShape(BlockState state, Direction direction, BlockState neighborState, LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
+        return state.setValue(TRAY, getTrayState(level, pos));
+    }
+
+    private static boolean getTrayState(LevelAccessor level, BlockPos pos) {
+        return level.getBlockState(pos.below()).is(BlockTagGenerator.TRAY_HEAT_SOURCES);
     }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         super.createBlockStateDefinition(builder);
-        builder.add(BlockStateProperties.HORIZONTAL_FACING).add(BlockStateProperties.LIT);
+        builder.add(BlockStateProperties.HORIZONTAL_FACING).add(BlockStateProperties.LIT).add(TRAY);
     }
 
-    @Override
-    protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean movedByPiston) {
-        BlockState below = level.getBlockState(pos.below());
+    public boolean isHeated(BlockState below) {
         if (below.is(BlockTagGenerator.HEAT_SOURCES)) {
-            level.setBlockAndUpdate(pos, state.setValue(BlockStateProperties.LIT, true));
+            if (below.hasProperty(BlockStateProperties.LIT))
+                return below.getValue(BlockStateProperties.LIT);
+            return true;
         }
+        return false;
     }
 
     @Override
@@ -70,11 +90,7 @@ public class PotStillBlock extends BaseEntityBlock {
 
         if (neighborPos.equals(pos.below())) {
             BlockState below = level.getBlockState(neighborPos);
-            if (below.is(BlockTagGenerator.HEAT_SOURCES)) {
-                level.setBlockAndUpdate(pos, state.setValue(BlockStateProperties.LIT, true));
-            } else {
-                level.setBlockAndUpdate(pos, state.setValue(BlockStateProperties.LIT, false));
-            }
+            level.setBlockAndUpdate(pos, state.setValue(BlockStateProperties.LIT, isHeated(below)));
         }
     }
 
@@ -89,7 +105,21 @@ public class PotStillBlock extends BaseEntityBlock {
     }
 
     @Override
-    public VoxelShape getShape(BlockState state, BlockGetter getter, BlockPos pos, CollisionContext collisionContext) {
+    public VoxelShape getCollisionShape(BlockState state, BlockGetter getter, BlockPos pos, CollisionContext collisionContext) {
+        VoxelShape shape;
+        if (state.getValue(BlockStateProperties.HORIZONTAL_FACING) == Direction.WEST || state.getValue(BlockStateProperties.HORIZONTAL_FACING) == Direction.EAST)
+            shape = Block.box(4, 0, 1, 12, 12, 15);
+        else
+            shape = Block.box(1, 0, 4, 15, 12, 12);
+
+        if (state.getValue(TRAY))
+            shape = Shapes.or(shape, Block.box(0.0F, -1.0F, 0.0F, 16.0F, 0.0F, 16.0F));
+
+        return shape;
+    }
+
+    @Override
+    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         if (state.getValue(BlockStateProperties.HORIZONTAL_FACING) == Direction.WEST || state.getValue(BlockStateProperties.HORIZONTAL_FACING) == Direction.EAST)
             return Block.box(4, 0, 1, 12, 12, 15);
         else

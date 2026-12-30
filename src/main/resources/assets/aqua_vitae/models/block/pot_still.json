@@ -41,9 +41,9 @@
 			"to": [1, 0.01, 4],
 			"rotation": {"angle": 0, "axis": "y", "origin": [8.75, 7, 8]},
 			"faces": {
-				"east": {"uv": [8, 4, 12, 7.5], "texture": "#0"},
-				"south": {"uv": [8, 4, 12, 7.5], "texture": "#0"},
-				"west": {"uv": [8, 4, 12, 7.5], "texture": "#0"},
+				"east": {"uv": [0, 10, 4, 13.5], "texture": "#0"},
+				"south": {"uv": [0, 10, 4, 13.5], "texture": "#0"},
+				"west": {"uv": [0, 10, 4, 13.5], "texture": "#0"},
 				"up": {"uv": [8, 4, 4, 0], "rotation": 270, "texture": "#0"},
 				"down": {"uv": [8, 0, 4, 4], "rotation": 90, "texture": "#0"}
 			}
@@ -160,7 +160,7 @@
 	},
 	"groups": [
 		{
-			"name": "group",
+			"name": "still",
 			"origin": [11.5, 5, 17],
 			"scope": 0,
 			"color": 0,

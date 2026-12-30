@@ -2,9 +2,7 @@
   "values": [
     "minecraft:magma_block",
     "minecraft:lava_cauldron",
-    "minecraft:lava",
-    "#minecraft:campfires",
-    "#minecraft:fire",
+    "#aqua_vitae:tray_heat_source",
     {
       "id": "#farmersdelight:heat_sources",
       "required": false

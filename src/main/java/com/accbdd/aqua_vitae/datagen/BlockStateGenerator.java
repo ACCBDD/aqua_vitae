@@ -1,5 +1,6 @@
 package com.accbdd.aqua_vitae.datagen;
 
+import com.accbdd.aqua_vitae.block.PotStillBlock;
 import com.accbdd.aqua_vitae.registry.ModBlocks;
 import net.minecraft.core.Direction;
 import net.minecraft.data.PackOutput;
@@ -27,7 +28,7 @@ public class BlockStateGenerator extends BlockStateProvider {
         kegState(ModBlocks.CRIMSON_KEG.get(), "crimson_keg");
         kegState(ModBlocks.WARPED_KEG.get(), "warped_keg");
         getVariantBuilder(ModBlocks.POT_STILL.get()).forAllStates(state -> ConfiguredModel.builder()
-                .modelFile(models().getExistingFile(modLoc("pot_still")))
+                .modelFile(models().getExistingFile(modLoc(state.getValue(PotStillBlock.TRAY) ? "pot_still_stand" : "pot_still")))
                 .rotationY((int) state.getValue(BlockStateProperties.HORIZONTAL_FACING).toYRot())
                 .build());
         getVariantBuilder(ModBlocks.FERMENTER.get()).forAllStates(state -> ConfiguredModel.builder()
