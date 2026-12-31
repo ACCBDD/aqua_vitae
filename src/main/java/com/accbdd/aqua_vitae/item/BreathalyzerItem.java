@@ -62,17 +62,17 @@ public class BreathalyzerItem extends Item {
             if (player.isCreative() && player.isCrouching()) {
                 target.setData(ModAttachments.UNDIGESTED_ALCOHOL, 0);
                 target.setData(ModAttachments.BLOOD_ALCOHOL, 0);
-                target.setData(ModAttachments.HANGOVER, 0);
                 PlayerAlcoholManager.syncAlcohol(target);
             }
 
-            player.displayClientMessage(Component.literal(String.format("%s -> Undigested: %d, BAC: %3.3f, Hangover: %d",
+            int undigested = target.getData(ModAttachments.UNDIGESTED_ALCOHOL);
+            int bac = target.getData(ModAttachments.BLOOD_ALCOHOL);
+            player.displayClientMessage(Component.translatable("grammar.aqua_vitae.breathalyzer",
                     target == player ? "Self" : target.getName().getString(),
-                    target.getData(ModAttachments.UNDIGESTED_ALCOHOL),
-                    target.getData(ModAttachments.BLOOD_ALCOHOL).floatValue() / 1000000f,
-                    target.getData(ModAttachments.HANGOVER))), true);
+                    String.format("%3.3f", bac / 1000000f),
+                    bac == 0 ? Component.literal("") : undigested > 0 ? Component.literal("↑") : Component.literal("↓")),
+                    true);
             //todo add noises
-            //todo add obscuration for undigested and hangover (HIGH, etc)
         }
         return super.finishUsingItem(stack, level, livingEntity);
     }

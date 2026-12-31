@@ -39,6 +39,7 @@
   "flavor.aqua_vitae.aqua_vitae:wispy": "Wispy",
   "flavor.aqua_vitae.label": "Flavors:",
   "flavor.aqua_vitae.none": "None",
+  "grammar.aqua_vitae.breathalyzer": "%1$s -> BAC: %2$s %3$s",
   "grammar.aqua_vitae.container_of": "%1$s of %2$s",
   "grammar.aqua_vitae.fluid_amount": "%s mB",
   "grammar.aqua_vitae.label": "%1$s %2$s",

@@ -117,6 +117,7 @@ public class LanguageGenerator extends LanguageProvider {
         addGrammar("label", "%1$s %2$s");
         addGrammar("parenthesis", "(%s)");
         addGrammar("list_item", "- %s");
+        addGrammar("breathalyzer", "%1$s -> BAC: %2$s %3$s");
 
         addAlcoholName("generic", "Ferment");
         addAlcoholName("liquor", "Liquor");
@@ -152,6 +153,7 @@ public class LanguageGenerator extends LanguageProvider {
         add("effect.aqua_vitae.intoxicated", "Intoxicated");
         add("effect.aqua_vitae.hungover", "Hungover");
         add("death.attack.alcohol_poisoning", "%1$s heard the saxophones getting too loud");
+
     }
 
     private void addFluidSet(String name, Supplier<? extends LiquidBlock> block, Supplier<? extends BucketItem> bucket) {

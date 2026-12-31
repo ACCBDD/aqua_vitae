@@ -16,7 +16,6 @@ public class PlayerAlcoholManager {
     public static void tickPlayer(Player player) {
         int undigested = player.getData(ModAttachments.UNDIGESTED_ALCOHOL);
         int bloodAlcohol = player.getData(ModAttachments.BLOOD_ALCOHOL);
-        int hangover = player.getData(ModAttachments.HANGOVER);
         int poisoning = player.getData(ModAttachments.ALCOHOL_POISONING);
 
         float saturationFactor = Math.max(0.3f, 1.0f - (player.getFoodData().getSaturationLevel() / 20.0f) * 0.7f);
@@ -31,23 +30,15 @@ public class PlayerAlcoholManager {
 
             undigested -= scaledDigest;
             bloodAlcohol += scaledDigest;
-            if (hangover > 0) {
-                hangover -= 20; // hair of the dog
-            }
         } else if (bloodAlcohol > 0) {
             int fadePerTick = 20;
 
             int cleared = Math.min(bloodAlcohol, fadePerTick);
             bloodAlcohol -= cleared;
-            hangover += cleared / 2;
-        } else if (hangover > 0) {
-            hangover = (int) Math.max(0, hangover - 5 / saturationFactor);
         }
 
         player.setData(ModAttachments.UNDIGESTED_ALCOHOL, Math.max(undigested, 0));
         player.setData(ModAttachments.BLOOD_ALCOHOL, Math.max(bloodAlcohol, 0));
-        player.setData(ModAttachments.HANGOVER, Math.max(hangover, 0));
-        //todo add actual effects for hangover
         if (bloodAlcohol > 500000) { //0.50 bac
             setPlayerEffectLevel(player, ModEffects.INTOXICATED, 5);
         } else if (bloodAlcohol > 320000) {
@@ -64,7 +55,7 @@ public class PlayerAlcoholManager {
             setPlayerEffectLevel(player, ModEffects.INTOXICATED, -1);
         }
 
-        if (bloodAlcohol > 500000) {
+        if (bloodAlcohol > 500000) { //over .5 bac, start the alcohol poisoning counter
             player.setData(ModAttachments.ALCOHOL_POISONING, poisoning + 1);
             syncPoison(player, Math.min(player.getData(ModAttachments.ALCOHOL_POISONING) / 700f, 1.0f));
         } else if (poisoning > 0) {
@@ -79,7 +70,6 @@ public class PlayerAlcoholManager {
             syncPoison(player, -1f);
             player.setData(ModAttachments.UNDIGESTED_ALCOHOL, 0);
             player.setData(ModAttachments.BLOOD_ALCOHOL, 0);
-            player.setData(ModAttachments.HANGOVER, 0);
             syncAlcohol(player);
         }
     }
@@ -94,7 +84,6 @@ public class PlayerAlcoholManager {
             PacketDistributor.sendToPlayer(serverPlayer,
                     new AlcoholSyncPacket(player.getData(ModAttachments.UNDIGESTED_ALCOHOL),
                             player.getData(ModAttachments.BLOOD_ALCOHOL),
-                            player.getData(ModAttachments.HANGOVER),
                             player.getData(ModAttachments.ALCOHOL_POISONING)));
         }
     }

@@ -1,6 +1,5 @@
 package com.accbdd.aqua_vitae.util;
 
-import com.accbdd.aqua_vitae.AquaVitae;
 import com.accbdd.aqua_vitae.api.BrewingIngredient;
 import com.accbdd.aqua_vitae.api.BrewingIngredient.BrewingProperties;
 import com.accbdd.aqua_vitae.api.Flavor;
@@ -128,8 +127,7 @@ public class FluidUtils {
         double converted = conversionRate - Math.max(conversionRate - brewing.sugar(), 0);
         double abvDelta = converted / 2; //sugar is converted to alcohol at 2:1
 
-        FermentingPropertiesComponent newFerment = new FermentingPropertiesComponent(ferment.stress(),
-                new BrewingProperties(brewing.color(),
+        FermentingPropertiesComponent newFerment = new FermentingPropertiesComponent(new BrewingProperties(brewing.color(),
                         brewing.starch(),
                         Math.max(0, (int) (brewing.sugar() - converted)),
                         brewing.yeast(),
@@ -151,16 +149,6 @@ public class FluidUtils {
         else
             newFluid.set(ModComponents.FERMENTING_PROPERTIES, newFerment);
         newFluid.set(ModComponents.ALCOHOL_PROPERTIES, newAlcohol);
-        return newFluid;
-    }
-
-    public static FluidStack stress(FluidStack fluid) {
-        FermentingPropertiesComponent ferment = fluid.get(ModComponents.FERMENTING_PROPERTIES);
-        if (ferment == null)
-            return fluid;
-
-        FluidStack newFluid = fluid.copy();
-        newFluid.set(ModComponents.FERMENTING_PROPERTIES, new FermentingPropertiesComponent(ferment.stress() + 1, ferment.properties()));
         return newFluid;
     }
 

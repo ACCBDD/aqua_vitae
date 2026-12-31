@@ -17,7 +17,7 @@ import java.util.Set;
 
 /**
  * @param color
- * @param abv     alcohol by volume - out of 1000
+ * @param abv     alcohol by volume
  * @param age     age in ticks
  * @param flavors
  * @param inputs

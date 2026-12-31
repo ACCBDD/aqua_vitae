@@ -23,7 +23,6 @@ public class AlcoholFluidType extends FluidType {
 
     @Override
     public Component getDescription(FluidStack stack) {
-        //todo: actual data-driven naming, custom name component
         if (stack.has(ModComponents.ALCOHOL_NAME))
             return stack.get(ModComponents.ALCOHOL_NAME).component();
         return Component.translatable("name.aqua_vitae.generic");

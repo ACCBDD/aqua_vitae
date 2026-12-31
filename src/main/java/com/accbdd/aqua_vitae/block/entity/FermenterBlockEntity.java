@@ -37,14 +37,12 @@ public class FermenterBlockEntity extends BaseSingleFluidTankEntity {
                 } else if (fluid.has(ModComponents.PRECURSOR_PROPERTIES)) {
                     PrecursorPropertiesComponent precursor = fluid.getOrDefault(ModComponents.PRECURSOR_PROPERTIES, PrecursorPropertiesComponent.EMPTY);
                     FluidStack alcohol = new FluidStack(ModFluids.ALCOHOL, fluid.getAmount(), fluid.getComponentsPatch());
-                    alcohol.set(ModComponents.FERMENTING_PROPERTIES, new FermentingPropertiesComponent(0, precursor.properties()));
+                    alcohol.set(ModComponents.FERMENTING_PROPERTIES, new FermentingPropertiesComponent(precursor.properties()));
                     alcohol.set(ModComponents.ALCOHOL_PROPERTIES, new AlcoholPropertiesComponent(precursor.properties().color(), 0, 0, precursor.flavors(), precursor.ingredients()));
                     alcohol.remove(ModComponents.PRECURSOR_PROPERTIES);
                     BrewingUtils.determineAlcoholName(alcohol, getLevel());
                     setFluid(alcohol);
                 }
-            } else if (fluid.has(ModComponents.FERMENTING_PROPERTIES)) {
-                //setFluid(FluidUtils.stress(fluid)); //todo implement stress
             }
         }
     }

@@ -18,9 +18,6 @@ public class ModAttachments {
     public static final Supplier<AttachmentType<Integer>> BLOOD_ALCOHOL = ATTACHMENT_TYPES.register("blood_alcohol",
             () -> AttachmentType.builder(() -> 0).serialize(Codec.INT).build());
 
-    public static final Supplier<AttachmentType<Integer>> HANGOVER = ATTACHMENT_TYPES.register("hangover",
-            () -> AttachmentType.builder(() -> 0).serialize(Codec.INT).build());
-
     public static final Supplier<AttachmentType<Integer>> ALCOHOL_POISONING = ATTACHMENT_TYPES.register("alcohol_poisoning",
             () -> AttachmentType.builder(() -> 0).serialize(Codec.INT).build());
 }
