@@ -28,6 +28,8 @@ public class FluidUtils {
     public static final Predicate<FluidStack> HAS_FERMENT = stack -> stack.has(ModComponents.FERMENTING_PROPERTIES);
     public static final Predicate<FluidStack> HAS_PRECURSOR = stack -> stack.has(ModComponents.PRECURSOR_PROPERTIES);
 
+    private static final int AGING_HEAD_START = 20; // modifier to make kegs tint slower
+
     public static boolean handleInteraction(Player player, InteractionHand hand, ItemStack itemStack, IFluidHandler other) {
         if (itemStack.getCapability(Capabilities.FluidHandler.ITEM) == null) {
             return false;
@@ -210,7 +212,11 @@ public class FluidUtils {
         AlcoholPropertiesComponent props = fluid.get(ModComponents.ALCOHOL_PROPERTIES);
         int newAge = props.age() + ageBy;
         IngredientColor ageIntensifiedColor = new IngredientColor(colorToAdd.color(), Math.max(colorToAdd.influence() * ageBy, 1));
-        IngredientColor newColor = IngredientColor.blendColor(props.color(), colorToAdd);
+        IngredientColor spirit = props.color();
+        IngredientColor blended = IngredientColor.blendColor(
+                new IngredientColor(spirit.color(), spirit.influence() + AGING_HEAD_START),
+                ageIntensifiedColor);
+        IngredientColor newColor = new IngredientColor(blended.color(), blended.influence() - AGING_HEAD_START); // remove headstart so it doesn't compound
         Set<ResourceKey<Flavor>> newFlavors = BrewingUtils.transitionFlavors(props.flavors(), Flavor::age, newAge);
         if (!flavorsToAdd.isEmpty()) {
             for (Flavor.Transition transition : flavorsToAdd) {

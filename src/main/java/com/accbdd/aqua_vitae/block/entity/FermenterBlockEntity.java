@@ -16,7 +16,7 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 
 public class FermenterBlockEntity extends BaseSingleFluidTankEntity {
     public static final int CAPACITY = 8000;
-    public static final int CYCLE_LENGTH = 0;
+    public static final int CYCLE_LENGTH = 0; //todo fix with config value
 
     private int cycleProgress;
 

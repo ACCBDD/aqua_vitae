@@ -46,13 +46,15 @@ public abstract class BaseAgingBlock extends BaseEntityBlock {
         super.createBlockStateDefinition(builder);
         builder.add(BlockStateProperties.FACING);
         builder.add(BlockStateProperties.OPEN);
+        builder.add(BlockStateProperties.POWERED);
     }
 
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
         return this.defaultBlockState()
                 .setValue(BlockStateProperties.FACING, context.getNearestLookingDirection().getOpposite())
-                .setValue(BlockStateProperties.OPEN, true);
+                .setValue(BlockStateProperties.OPEN, true)
+                .setValue(BlockStateProperties.POWERED, context.getLevel().hasNeighborSignal(context.getClickedPos()));
     }
 
     @Override
@@ -76,18 +78,15 @@ public abstract class BaseAgingBlock extends BaseEntityBlock {
     @Override
     protected void neighborChanged(BlockState state, Level level, BlockPos pos, Block neighborBlock, BlockPos neighborPos, boolean movedByPiston) {
         if (!level.isClientSide) {
-            boolean flag = state.getValue(BlockStateProperties.OPEN);
-            if (flag == level.hasNeighborSignal(pos)) {
-                level.setBlock(pos, state.cycle(BlockStateProperties.OPEN), 2);
+            boolean powered = level.hasNeighborSignal(pos);
+            if (powered != state.getValue(BlockStateProperties.POWERED)) { // only react when the signal changes
+                level.setBlock(pos, state
+                        .setValue(BlockStateProperties.POWERED, powered)
+                        .setValue(BlockStateProperties.OPEN, !powered), 2);
                 level.invalidateCapabilities(pos);
-                if (state.getValue(BlockStateProperties.OPEN)) { // if block was previously open (ie we are now closing it), reset lastTicked
-                    BaseAgingBlockEntity blockEntity = level.getBlockEntity(pos, ModBlockEntities.KEG.get()).orElse(null);
-                    if (blockEntity != null) {
-                        blockEntity.setLastTicked(level.getGameTime());
-                    }
-                }
             }
         }
+
     }
 
     @Nullable

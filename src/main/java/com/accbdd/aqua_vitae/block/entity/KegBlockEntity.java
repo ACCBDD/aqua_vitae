@@ -28,6 +28,10 @@ public class KegBlockEntity extends BaseAgingBlockEntity {
     @Override
     public void tickServer() {
         super.tickServer();
+        if (getBlockState().getValue(BlockStateProperties.OPEN)) {
+            return;
+        }
+
         for (IKegEffect effect : kegType.kegEffects()) {
             setFluid(effect.apply(this, getFluid()));
         }

@@ -5,6 +5,7 @@ import com.accbdd.aqua_vitae.registry.ModBlockEntities;
 import com.accbdd.aqua_vitae.util.FluidUtils;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
@@ -42,24 +43,30 @@ public class FermenterBlock extends BaseEntityBlock {
     @Nullable
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
-        return this.defaultBlockState().setValue(BlockStateProperties.CRAFTING, false);
+        return this.defaultBlockState()
+                .setValue(BlockStateProperties.CRAFTING, false)
+                .setValue(BlockStateProperties.POWERED, context.getLevel().hasNeighborSignal(context.getClickedPos()));
     }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         super.createBlockStateDefinition(builder);
         builder.add(BlockStateProperties.CRAFTING);
+        builder.add(BlockStateProperties.POWERED);
     }
 
     @Override
     protected void neighborChanged(BlockState state, Level level, BlockPos pos, Block neighborBlock, BlockPos neighborPos, boolean movedByPiston) {
         if (!level.isClientSide) {
-            boolean flag = state.getValue(BlockStateProperties.CRAFTING);
-            if (flag != level.hasNeighborSignal(pos)) {
-                level.setBlock(pos, state.cycle(BlockStateProperties.CRAFTING), 2);
+            boolean powered = level.hasNeighborSignal(pos);
+            if (powered != state.getValue(BlockStateProperties.POWERED)) { // only react when the signal changes
+                level.setBlock(pos, state
+                        .setValue(BlockStateProperties.POWERED, powered)
+                        .setValue(BlockStateProperties.CRAFTING, powered), 2);
                 level.invalidateCapabilities(pos);
             }
         }
+
     }
 
     @Override
@@ -116,8 +123,12 @@ public class FermenterBlock extends BaseEntityBlock {
             return ItemInteractionResult.SUCCESS;
         }
 
-        if (player.isShiftKeyDown()) {
-            player.displayClientMessage(fermenter.getFluid().getHoverName().copy().append(": " + fermenter.getFluid().getAmount()), true);
+        if (!player.isShiftKeyDown()) {
+            if (fermenter.getFluid().isEmpty()) {
+                player.displayClientMessage(Component.translatable("tooltip.aqua_vitae.empty"), true);
+            } else {
+                player.displayClientMessage(fermenter.getFluid().getHoverName().copy().append(": " + fermenter.getFluid().getAmount()), true);
+            }
             return ItemInteractionResult.CONSUME;
         }
 

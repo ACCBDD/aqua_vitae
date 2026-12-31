@@ -40,11 +40,12 @@ public abstract class BaseAgingBlockEntity extends BaseSingleFluidTankEntity {
         }
 
         long currentTime = getLevel().getGameTime();
-        long elapsed = Math.max(0, currentTime - lastTicked);
-
-        if (getBlockState().getValue(BlockStateProperties.OPEN)) {
+        if (getBlockState().getValue(BlockStateProperties.OPEN) || lastTicked == 0) {
+            lastTicked = currentTime;
             return;
         }
+
+        long elapsed = Math.max(0, currentTime - lastTicked);
 
         if (elapsed > Config.ageTicks) {
             long ageBy = elapsed / Config.ageTicks;
