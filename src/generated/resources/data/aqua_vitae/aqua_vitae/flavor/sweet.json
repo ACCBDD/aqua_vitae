@@ -1,7 +1,9 @@
 {
   "age": {
-    "flavors": [],
-    "transition_point": 2
+    "flavors": [
+      "aqua_vitae:floral"
+    ],
+    "transition_point": 10
   },
   "effects": [
     {

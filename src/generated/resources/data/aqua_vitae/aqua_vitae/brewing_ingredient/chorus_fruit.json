@@ -1,6 +1,6 @@
 {
   "flavors": [
-    "aqua_vitae:wispy"
+    "aqua_vitae:ozone"
   ],
   "input": [
     {
@@ -13,7 +13,7 @@
   "properties": {
     "color": {
       "color": "AA896789",
-      "influence": 1
+      "influence": 5
     },
     "diastatic_power": 50,
     "starch": 120,

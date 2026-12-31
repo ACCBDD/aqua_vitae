@@ -1,4 +1,10 @@
 {
+  "age": {
+    "flavors": [
+      "aqua_vitae:licorice"
+    ],
+    "transition_point": 20
+  },
   "effects": [
     {
       "amplifier": 0,

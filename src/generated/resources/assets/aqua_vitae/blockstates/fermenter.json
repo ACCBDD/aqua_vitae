@@ -1,9 +1,15 @@
 {
   "variants": {
-    "crafting=false": {
+    "crafting=false,powered=false": {
       "model": "aqua_vitae:block/fermenter"
     },
-    "crafting=true": {
+    "crafting=false,powered=true": {
+      "model": "aqua_vitae:block/fermenter"
+    },
+    "crafting=true,powered=false": {
+      "model": "aqua_vitae:block/fermenter_closed"
+    },
+    "crafting=true,powered=true": {
       "model": "aqua_vitae:block/fermenter_closed"
     }
   }

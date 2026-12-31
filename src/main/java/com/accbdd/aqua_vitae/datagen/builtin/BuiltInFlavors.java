@@ -36,12 +36,16 @@ public class BuiltInFlavors {
                 .effect(new MobEffectInstance(MobEffects.ABSORPTION, 600, 0))
                 .kiln(List.of(), 1)
                 .build());
+        LICORICE = flavor("licorice", new Flavor.Builder()
+                .effect(new MobEffectInstance(MobEffects.REGENERATION, 600, 2))
+                .build());
         LUMINOUS = flavor("luminous", new Flavor.Builder()
                 .effect(new MobEffectInstance(MobEffects.NIGHT_VISION, 600, 0))
                 .effect(new MobEffectInstance(MobEffects.GLOWING, 600, 0))
                 .build());
         FLORAL = flavor("floral", new Flavor.Builder()
                 .effect(new MobEffectInstance(MobEffects.REGENERATION, 200, 0))
+                .age(List.of(LICORICE.getKey()), 20)
                 .build());
         SULFURIC = flavor("sulfuric", new Flavor.Builder()
                 .effect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 1200, 0))
@@ -60,26 +64,25 @@ public class BuiltInFlavors {
                 .build());
         SWEET = flavor("sweet", new Flavor.Builder()
                 .effect(new MobEffectInstance(MobEffects.HEAL, 1, 0))
-                .age(List.of(), 2)
+                .age(List.of(FLORAL.getKey()), 10)
                 .build());
         CRISP = flavor("crisp", new Flavor.Builder()
                 .effect(new MobEffectInstance(MobEffects.NIGHT_VISION, 300, 0))
                 .build());
         HEAVY = flavor("heavy", new Flavor.Builder()
                 .effect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 300, 0))
-                .build());
-        OZONE = flavor("ozone", new Flavor.Builder()
-                .effect(new MobEffectInstance(MobEffects.LEVITATION, 300, 0))
+                .age(List.of(STARCHY.getKey()), 5)
                 .build());
         WISPY = flavor("wispy", new Flavor.Builder()
                 .effect(new MobEffectInstance(MobEffects.SLOW_FALLING, 400, 0))
                 .build());
+        OZONE = flavor("ozone", new Flavor.Builder()
+                .effect(new MobEffectInstance(MobEffects.LEVITATION, 300, 0))
+                .age(List.of(WISPY.getKey()), 15)
+                .build());
         ACRID = flavor("acrid", new Flavor.Builder()
                 .effect(new MobEffectInstance(MobEffects.HARM, 1, 0))
-                .age(List.of(), 2)
-                .build());
-        LICORICE = flavor("licorice", new Flavor.Builder()
-                .effect(new MobEffectInstance(MobEffects.REGENERATION, 600, 2))
+                .age(List.of(), 10)
                 .build());
         COCOA = flavor("cocoa", new Flavor.Builder()
                 .kiln(List.of(LICORICE.getKey(), ACRID.getKey()), 4)

@@ -1,4 +1,10 @@
 {
+  "age": {
+    "flavors": [
+      "aqua_vitae:wispy"
+    ],
+    "transition_point": 15
+  },
   "effects": [
     {
       "amplifier": 0,

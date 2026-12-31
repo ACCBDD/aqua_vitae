@@ -1,7 +1,7 @@
 {
   "age": {
     "flavors": [],
-    "transition_point": 2
+    "transition_point": 10
   },
   "effects": [
     {

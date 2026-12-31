@@ -72,7 +72,7 @@ public class BuiltInIngredients {
                 new BrewingIngredient(
                         Ingredient.of(Items.NETHER_WART, Items.NETHER_WART_BLOCK),
                         new BrewingIngredient.BrewingProperties.Builder()
-                                .color(0xCC7F000, 5)
+                                .color(0xCC7F0000, 5)
                                 .sugar(4)
                                 .yeast(5)
                                 .yeastTolerance(180)
@@ -119,14 +119,14 @@ public class BuiltInIngredients {
                 new BrewingIngredient(
                         Ingredient.of(Items.CHORUS_FRUIT, Items.POPPED_CHORUS_FRUIT),
                         new BrewingIngredient.BrewingProperties.Builder()
-                                .color(0xAA896789, 1)
+                                .color(0xAA896789, 5)
                                 .sugar(10)
                                 .yeast(20)
                                 .yeastTolerance(150)
                                 .diastaticPower(50)
                                 .starch(120)
                                 .build(),
-                        Set.of(BuiltInFlavors.WISPY.getKey())
+                        Set.of(BuiltInFlavors.OZONE.getKey())
                 ));
         CHORUS_FLOWER = brewingIngredient("chorus_flower",
                 new BrewingIngredient(
@@ -137,7 +137,7 @@ public class BuiltInIngredients {
                                 .yeast(40)
                                 .yeastTolerance(150)
                                 .build(),
-                        Set.of(BuiltInFlavors.OZONE.getKey())
+                        Set.of(BuiltInFlavors.WISPY.getKey())
                 ));
         MELON = brewingIngredient("melon",
                 new BrewingIngredient(
@@ -154,7 +154,7 @@ public class BuiltInIngredients {
                 new BrewingIngredient(
                         Ingredient.of(Items.PUMPKIN),
                         new BrewingIngredient.BrewingProperties.Builder()
-                                .color(0xCCFF7518, 2)
+                                .color(0xCCFF7518, 5)
                                 .sugar(10)
                                 .yeast(5)
                                 .yeastTolerance(80)
@@ -190,7 +190,7 @@ public class BuiltInIngredients {
                 new BrewingIngredient(
                         Ingredient.of(Items.BEETROOT),
                         new BrewingIngredient.BrewingProperties.Builder()
-                                .color(0xCC910022, 6)
+                                .color(0xCC910022, 7)
                                 .sugar(18)
                                 .yeast(5)
                                 .yeastTolerance(90)

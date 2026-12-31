@@ -1,8 +1,8 @@
 {
   "flavors": [
-    "aqua_vitae:earthy",
     "aqua_vitae:starchy",
-    "aqua_vitae:heavy"
+    "aqua_vitae:heavy",
+    "aqua_vitae:earthy"
   ],
   "input": {
     "item": "minecraft:pumpkin"
@@ -10,7 +10,7 @@
   "properties": {
     "color": {
       "color": "CCFF7518",
-      "influence": 2
+      "influence": 5
     },
     "diastatic_power": 0,
     "starch": 80,

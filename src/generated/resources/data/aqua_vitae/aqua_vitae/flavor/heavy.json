@@ -1,4 +1,10 @@
 {
+  "age": {
+    "flavors": [
+      "aqua_vitae:starchy"
+    ],
+    "transition_point": 5
+  },
   "effects": [
     {
       "amplifier": 0,
